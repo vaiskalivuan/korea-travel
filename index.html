@@ -20,7 +20,7 @@
   --success: #34C759;
   --warning: #FF9500;
   --danger: #FF3B30;
-  --shadow: 0 2px 16px rgba(0,0,0,0.07);
+  --shadow: 0 4px 20px rgba(0,0,0,0.06);
   --radius: 18px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -38,9 +38,18 @@ body {
 .header {
   background: linear-gradient(145deg, #E84393 0%, #FF6B6B 100%);
   color: white;
-  padding: 52px 20px 28px;
+  padding: 52px 22px 28px;
   position: relative;
   overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+  pointer-events: none;
 }
 .header::after {
   content: '🇰🇷';
@@ -58,7 +67,7 @@ body {
   align-items: flex-start;
   margin-bottom: 12px;
 }
-.header-trip { font-size: 13px; opacity: 0.85; font-weight: 500; }
+.header-trip { font-size: 13px; opacity: 0.85; font-weight: 600; letter-spacing: 0.2px; }
 .settings-btn {
   background: rgba(255,255,255,0.22);
   border: none;
@@ -67,9 +76,11 @@ body {
   display: flex; align-items: center; justify-content: center;
   cursor: pointer; font-size: 16px; color: white;
   flex-shrink: 0;
+  transition: background 0.2s;
 }
-.header-amount { font-size: 36px; font-weight: 800; letter-spacing: -1px; }
-.header-twd { font-size: 14px; opacity: 0.8; margin-top: 2px; }
+.settings-btn:active { background: rgba(255,255,255,0.35); }
+.header-amount { font-size: 38px; font-weight: 800; letter-spacing: -1.5px; line-height: 1; }
+.header-twd { font-size: 14px; opacity: 0.8; margin-top: 4px; font-weight: 500; }
 .day-badge {
   display: inline-flex;
   align-items: center;
@@ -79,8 +90,22 @@ body {
   border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
-  margin-top: 10px;
+  margin-top: 12px;
+  backdrop-filter: blur(4px);
 }
+
+/* ---- CARD ICON BADGES ---- */
+.card-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 10px;
+}
+.icon-orange { background: #FFF0E0; }
+.icon-blue   { background: #E3EEFF; }
+.icon-green  { background: #E3F9EE; }
+.icon-yellow { background: #FFF8E0; }
+.icon-pink   { background: #FFE8F4; }
+.icon-teal   { background: #E0F7F5; }
 
 /* ---- CARDS ---- */
 .cards-grid {
@@ -92,17 +117,17 @@ body {
 .card {
   background: var(--card);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 18px;
   box-shadow: var(--shadow);
 }
 .card-wide { grid-column: span 2; }
 .card-label {
   font-size: 11px;
   color: var(--text-light);
-  font-weight: 600;
-  margin-bottom: 8px;
+  font-weight: 700;
+  margin-bottom: 4px;
   text-transform: uppercase;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.5px;
 }
 .card-value { font-size: 22px; font-weight: 800; }
 .card-sub { font-size: 11px; color: var(--text-light); margin-top: 3px; }
@@ -127,12 +152,12 @@ body {
 .person-card {
   background: var(--card);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 18px 16px;
   box-shadow: var(--shadow);
   text-align: center;
 }
 .person-avatar {
-  font-size: 28px;
+  font-size: 26px;
   width: 50px; height: 50px;
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
@@ -140,13 +165,18 @@ body {
 }
 .avatar-vais { background: #FFE8F4; }
 .avatar-niou { background: #E8F4FF; }
-.person-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-.person-amount { font-size: 19px; font-weight: 800; color: var(--primary); }
-.person-sub { font-size: 10px; color: var(--text-light); margin-top: 3px; }
+.person-name { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.person-amount { font-size: 20px; font-weight: 800; color: var(--primary); }
+.person-detail { font-size: 10px; color: var(--text-light); margin-top: 5px; }
+.person-detail-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 10px; color: var(--text-light); margin-top: 3px;
+}
+.person-detail-row span:last-child { font-weight: 600; color: var(--text); }
 
 /* ---- SECTION TITLE ---- */
 .section-title {
-  font-size: 15px; font-weight: 700;
+  font-size: 16px; font-weight: 700;
   padding: 20px 16px 10px;
   display: flex; justify-content: space-between; align-items: center;
 }
@@ -158,37 +188,46 @@ body {
 /* ---- EXPENSE ITEM ---- */
 .expense-item {
   background: var(--card);
-  border-radius: 14px;
-  padding: 13px 14px;
+  border-radius: 16px;
+  padding: 14px 16px;
   margin: 0 16px 10px;
   box-shadow: var(--shadow);
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
+  transition: transform 0.15s, box-shadow 0.15s;
 }
+.expense-item:active { transform: scale(0.98); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
 .exp-avatar {
-  width: 38px; height: 38px; border-radius: 50%;
+  width: 40px; height: 40px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 17px; flex-shrink: 0;
+  font-size: 18px; flex-shrink: 0;
 }
 .exp-info { flex: 1; min-width: 0; }
 .exp-name {
-  font-size: 14px; font-weight: 600;
+  font-size: 15px; font-weight: 700;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .exp-meta {
   display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
-  margin-top: 3px;
+  margin-top: 5px;
 }
 .tag {
-  font-size: 10px; padding: 2px 7px;
+  font-size: 10px; padding: 3px 8px;
   border-radius: 10px; background: var(--bg);
-  color: var(--text-light); font-weight: 500;
+  color: var(--text-light); font-weight: 600;
 }
+/* Category tag colors */
+.tag-cat-餐飲 { background: #FFF0E0; color: #E87000; }
+.tag-cat-購物 { background: #FFE8F4; color: #E84393; }
+.tag-cat-交通 { background: #E3EEFF; color: #2D6FE0; }
+.tag-cat-住宿 { background: #E3F9EE; color: #1A9445; }
+.tag-cat-景點 { background: #F0E8FF; color: #7B3FD8; }
+.tag-cat-其他 { background: var(--bg); color: var(--text-light); }
 .tag-shared { background: #E8FFF2; color: var(--success); }
 .exp-right { text-align: right; flex-shrink: 0; }
-.exp-krw { font-size: 15px; font-weight: 700; }
-.exp-twd { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+.exp-krw { font-size: 16px; font-weight: 800; }
+.exp-twd { font-size: 12px; color: var(--text-light); margin-top: 2px; font-weight: 500; }
 .exp-delete {
   background: none; border: none; font-size: 16px;
   cursor: pointer; color: var(--text-light); padding: 4px;
@@ -206,7 +245,7 @@ body {
 .bottom-nav {
   position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
   width: 100%; max-width: 430px;
-  background: rgba(255,255,255,0.95);
+  background: rgba(255,255,255,0.96);
   backdrop-filter: blur(20px);
   border-top: 1px solid var(--border);
   display: flex; z-index: 100;
@@ -218,9 +257,19 @@ body {
   font-size: 10px; color: var(--text-light);
   display: flex; flex-direction: column; align-items: center; gap: 3px;
   font-family: inherit; transition: color 0.2s;
+  position: relative;
 }
-.nav-btn .nav-icon { font-size: 22px; }
-.nav-btn.active { color: var(--primary); font-weight: 600; }
+.nav-btn .nav-icon { font-size: 22px; transition: transform 0.2s; }
+.nav-btn.active { color: var(--primary); font-weight: 700; }
+.nav-btn.active .nav-icon { transform: scale(1.1); }
+.nav-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  width: 18px; height: 3px;
+  background: var(--primary);
+  border-radius: 2px;
+}
 
 /* ---- TAB PANELS ---- */
 .panel { display: none; }
@@ -251,9 +300,9 @@ body {
 .form-wrap { padding: 0 16px 16px; }
 .form-group { margin-bottom: 16px; }
 .form-label {
-  display: block; font-size: 12px; font-weight: 600;
+  display: block; font-size: 12px; font-weight: 700;
   color: var(--text-light); margin-bottom: 6px;
-  text-transform: uppercase; letter-spacing: 0.3px;
+  text-transform: uppercase; letter-spacing: 0.5px;
 }
 .form-input, .form-select {
   width: 100%; padding: 13px 14px;
@@ -270,11 +319,12 @@ body {
 /* category chips */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
-  padding: 8px 14px; border: 1.5px solid var(--border);
-  border-radius: 20px; background: var(--card); cursor: pointer;
-  font-size: 13px; font-weight: 500; font-family: inherit;
+  padding: 9px 15px; border: 1.5px solid var(--border);
+  border-radius: 24px; background: var(--card); cursor: pointer;
+  font-size: 13px; font-weight: 600; font-family: inherit;
   transition: all 0.2s;
 }
+.chip:active { transform: scale(0.95); }
 .chip.active {
   border-color: var(--primary);
   background: var(--primary-light);
@@ -319,15 +369,15 @@ body {
 
 /* submit */
 .btn-primary {
-  width: 100%; padding: 16px;
+  width: 100%; padding: 17px;
   background: linear-gradient(135deg, var(--primary), #FF6B6B);
   color: white; border: none; border-radius: 15px;
   font-size: 16px; font-weight: 700; cursor: pointer;
   font-family: inherit;
-  box-shadow: 0 4px 20px rgba(232,67,147,0.35);
-  transition: opacity 0.2s; margin-top: 8px;
+  box-shadow: 0 6px 24px rgba(232,67,147,0.35);
+  transition: opacity 0.2s, transform 0.15s; margin-top: 8px;
 }
-.btn-primary:active { opacity: 0.85; }
+.btn-primary:active { opacity: 0.85; transform: scale(0.98); }
 .btn-secondary {
   width: 100%; padding: 14px;
   background: var(--card); color: var(--text);
@@ -341,16 +391,38 @@ body {
   background: var(--card); border-radius: var(--radius);
   padding: 20px; box-shadow: var(--shadow); margin: 0 16px 16px;
 }
-.stat-card h3 { font-size: 13px; color: var(--text-light); font-weight: 600; margin-bottom: 16px; }
+.stat-card h3 { font-size: 13px; color: var(--text-light); font-weight: 700; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+/* chart legend */
+.chart-legend { margin-top: 16px; }
+.legend-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 0; border-bottom: 1px solid var(--bg);
+}
+.legend-row:last-child { border-bottom: none; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.legend-name { flex: 1; font-size: 13px; font-weight: 600; color: var(--text); }
+.legend-pct { font-size: 12px; color: var(--text-light); font-weight: 600; min-width: 36px; text-align: right; }
+.legend-amt { font-size: 12px; color: var(--text); font-weight: 700; min-width: 68px; text-align: right; }
 
 /* settlement card */
 .settle-card {
   background: linear-gradient(135deg, #E8FFF2, #F0FFF8);
   border: 1.5px solid var(--success);
-  border-radius: var(--radius); padding: 18px;
-  margin: 0 16px 16px;
+  border-radius: var(--radius); padding: 20px;
+  margin: 16px 16px 12px;
 }
-.settle-title { font-size: 13px; font-weight: 700; color: var(--success); margin-bottom: 8px; }
+.settle-title { font-size: 12px; font-weight: 700; color: var(--success); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.4px; }
+.settle-arrow {
+  display: flex; align-items: center; gap: 10px; margin: 6px 0;
+}
+.settle-person {
+  background: white; border-radius: 10px; padding: 6px 12px;
+  font-size: 13px; font-weight: 700; color: var(--text);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.settle-arrow-icon { font-size: 18px; color: var(--success); }
+.settle-amount { font-size: 18px; font-weight: 800; color: var(--text); margin: 4px 0; }
 .settle-body { font-size: 15px; font-weight: 700; color: var(--text); }
 .settle-sub { font-size: 12px; color: var(--text-light); margin-top: 4px; }
 
@@ -528,20 +600,27 @@ body {
 
   <div class="cards-grid">
     <div class="card">
-      <div class="card-label">📅 今日支出</div>
+      <div class="card-icon icon-orange">📋</div>
+      <div class="card-label">今日支出</div>
       <div class="card-value" id="d_todayKrw" style="font-size:18px;">₩0</div>
       <div class="card-sub">≈ NT$<span id="d_todayTwd">0</span></div>
     </div>
     <div class="card">
-      <div class="card-label">🗓 旅程</div>
+      <div class="card-icon icon-yellow">📅</div>
+      <div class="card-label">旅程天數</div>
       <div class="card-value" id="d_day" style="font-size:18px;">Day -</div>
       <div class="card-sub" id="d_daySub">4/10 – 4/14</div>
     </div>
     <div class="card card-wide">
-      <div class="card-label">💰 預算進度</div>
-      <div style="display:flex;justify-content:space-between;align-items:baseline;">
-        <div style="font-size:20px;font-weight:800;">NT$<span id="d_used">0</span></div>
-        <div class="card-sub">/ NT$<span id="d_budget">70,000</span></div>
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+        <div>
+          <div class="card-icon icon-green" style="margin-bottom:8px;">🎯</div>
+          <div class="card-label">預算進度</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:20px;font-weight:800;">NT$<span id="d_used">0</span></div>
+          <div class="card-sub">/ NT$<span id="d_budget">70,000</span></div>
+        </div>
       </div>
       <div class="budget-bar"><div class="budget-fill" id="d_bar" style="width:0%"></div></div>
       <div class="card-sub" style="margin-top:6px;">剩 NT$<span id="d_remain">70,000</span> · <span id="d_pct">0</span>% 已用</div>
@@ -553,13 +632,19 @@ body {
       <div class="person-avatar avatar-vais">🧣</div>
       <div class="person-name">Vais</div>
       <div class="person-amount">NT$<span id="d_vais">0</span></div>
-      <div class="person-sub">代墊 NT$<span id="d_vaisProxy">0</span></div>
+      <div class="person-detail-row">
+        <span>代墊</span>
+        <span>NT$<span id="d_vaisProxy">0</span></span>
+      </div>
     </div>
     <div class="person-card">
       <div class="person-avatar avatar-niou">🐰</div>
       <div class="person-name">妞</div>
       <div class="person-amount">NT$<span id="d_niou">0</span></div>
-      <div class="person-sub">代墊 NT$<span id="d_niouProxy">0</span></div>
+      <div class="person-detail-row">
+        <span>代墊</span>
+        <span>NT$<span id="d_niouProxy">0</span></span>
+      </div>
     </div>
   </div>
 
@@ -675,7 +760,8 @@ body {
   </div>
   <div class="stat-card">
     <h3>📂 類別分布（NT$）</h3>
-    <canvas id="catChart" height="220"></canvas>
+    <canvas id="catChart" height="200"></canvas>
+    <div class="chart-legend" id="catLegend"></div>
   </div>
   <div class="stat-card">
     <h3>📅 每日花費（NT$）</h3>
@@ -683,7 +769,8 @@ body {
   </div>
   <div class="stat-card">
     <h3>👯 付款人分布</h3>
-    <canvas id="personChart" height="200"></canvas>
+    <canvas id="personChart" height="160"></canvas>
+    <div class="chart-legend" id="personLegend"></div>
   </div>
 </div>
 
@@ -1112,12 +1199,13 @@ function expItem(exp, del=false) {
   const avatarCls = isVais ? 'avatar-vais' : 'avatar-niou';
   const avatarEmoji = isVais ? '🧣' : '🐰';
   const delBtn = del ? `<button class="exp-delete" onclick="delExpense('${exp.id}')">🗑</button>` : '';
+  const catTagClass = `tag tag-cat-${exp.category}`;
   return `<div class="expense-item" data-id="${exp.id}">
     <div class="exp-avatar ${avatarCls}">${avatarEmoji}</div>
     <div class="exp-info">
       <div class="exp-name">${exp.store}</div>
       <div class="exp-meta">
-        <span class="tag">${CAT_EMOJI[exp.category]||''}${exp.category}</span>
+        <span class="${catTagClass}">${CAT_EMOJI[exp.category]||''}${exp.category}</span>
         <span class="tag">${PAY_EMOJI[exp.payment]||''}${exp.payment}</span>
         ${exp.isShared?'<span class="tag tag-shared">🤝 共攤</span>':''}
       </div>
@@ -1213,16 +1301,35 @@ function renderSettlement() {
 function renderCatChart() {
   const ctx = document.getElementById('catChart');
   const cats = ['餐飲','購物','交通','住宿','景點','其他'];
+  const colors = ['#FF6B6B','#E84393','#4ECDC4','#45B7D1','#A07EF0','#96CEB4'];
   const data = cats.map(c=>expenses.filter(e=>e.category===c).reduce((s,e)=>s+e.amountTwd,0));
+  const total = data.reduce((s,v)=>s+v,0);
   if (charts.cat) charts.cat.destroy();
   charts.cat = new Chart(ctx, {
     type: 'doughnut',
     data: {
       labels: cats.map((c,i)=>`${['🍜','🛍️','🚇','🏨','🎡','📦'][i]} ${c}`),
-      datasets: [{ data, backgroundColor: ['#FF6B6B','#4ECDC4','#45B7D1','#96CEB4','#FFEAA7','#E17055'], hoverOffset: 6 }]
+      datasets: [{ data, backgroundColor: colors, hoverOffset: 6, borderWidth: 0 }]
     },
-    options: { responsive:true, plugins:{ legend:{ position:'bottom', labels:{ font:{size:12}, padding:12 } } } }
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      cutout: '68%',
+    }
   });
+  // render legend
+  const legend = document.getElementById('catLegend');
+  legend.innerHTML = cats.map((c,i) => {
+    if (!data[i]) return '';
+    const pct = total ? ((data[i]/total)*100).toFixed(0) : 0;
+    const amt = data[i] >= 1000 ? `NT$${(data[i]/1000).toFixed(1)}k` : `NT$${data[i]}`;
+    return `<div class="legend-row">
+      <div class="legend-dot" style="background:${colors[i]}"></div>
+      <div class="legend-name">${['🍜','🛍️','🚇','🏨','🎡','📦'][i]} ${c}</div>
+      <div class="legend-pct">${pct}%</div>
+      <div class="legend-amt">${amt}</div>
+    </div>`;
+  }).join('');
 }
 
 function renderDayChart() {
@@ -1238,7 +1345,7 @@ function renderDayChart() {
   if (charts.day) charts.day.destroy();
   charts.day = new Chart(ctx, {
     type:'bar',
-    data:{ labels, datasets:[{ label:'NT$', data, backgroundColor:'#E84393', borderRadius:8 }] },
+    data:{ labels, datasets:[{ label:'NT$', data, backgroundColor:'#E84393', borderRadius:8, borderSkipped: false }] },
     options:{ responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}} }
   });
 }
@@ -1247,12 +1354,28 @@ function renderPersonChart() {
   const ctx = document.getElementById('personChart');
   const vais = expenses.filter(e=>e.paidBy==='Vais').reduce((s,e)=>s+e.amountTwd,0);
   const niou = expenses.filter(e=>e.paidBy==='妞').reduce((s,e)=>s+e.amountTwd,0);
+  const total = vais + niou;
+  const colors = ['#E84393','#4ECDC4'];
   if (charts.person) charts.person.destroy();
   charts.person = new Chart(ctx, {
     type:'doughnut',
-    data:{ labels:['🧣 Vais','🐰 妞'], datasets:[{ data:[vais,niou], backgroundColor:['#E84393','#4ECDC4'], hoverOffset:6 }] },
-    options:{ responsive:true, plugins:{legend:{position:'bottom', labels:{font:{size:13}, padding:14}}} }
+    data:{ labels:['🧣 Vais','🐰 妞'], datasets:[{ data:[vais,niou], backgroundColor: colors, hoverOffset:6, borderWidth: 0 }] },
+    options:{ responsive:true, plugins:{legend:{display:false}}, cutout: '68%' }
   });
+  // render legend
+  const legend = document.getElementById('personLegend');
+  const names = ['🧣 Vais', '🐰 妞'];
+  const vals = [vais, niou];
+  legend.innerHTML = names.map((n,i) => {
+    const pct = total ? ((vals[i]/total)*100).toFixed(0) : 0;
+    const amt = vals[i] >= 1000 ? `NT$${(vals[i]/1000).toFixed(1)}k` : `NT$${vals[i]}`;
+    return `<div class="legend-row">
+      <div class="legend-dot" style="background:${colors[i]}"></div>
+      <div class="legend-name">${n}</div>
+      <div class="legend-pct">${pct}%</div>
+      <div class="legend-amt">${amt}</div>
+    </div>`;
+  }).join('');
 }
 
 // ===================== UI HELPERS =====================
