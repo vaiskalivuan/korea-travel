@@ -10,8 +10,6 @@
 :root {
   --primary: #002395;
   --primary-light: #E8ECF8;
-  --accent: #ED2939;
-  --accent2: #FFFFFF;
   --bg: #F5F5F7;
   --card: #FFFFFF;
   --text: #1C1C1E;
@@ -44,73 +42,53 @@ body {
 .header::after {
   content: '🇫🇷';
   position: absolute;
-  right: -10px;
-  top: 10px;
-  font-size: 90px;
-  opacity: 0.13;
-  transform: rotate(-10deg);
-  pointer-events: none;
+  right: -10px; top: 10px;
+  font-size: 90px; opacity: 0.13;
+  transform: rotate(-10deg); pointer-events: none;
 }
-.header-label { font-size: 13px; opacity: 0.85; font-weight: 600; letter-spacing: 0.2px; margin-bottom: 8px; }
+.header-label { font-size: 13px; opacity: 0.85; font-weight: 600; margin-bottom: 8px; }
 .header-title { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.2; }
 .header-sub { font-size: 14px; opacity: 0.8; margin-top: 6px; }
 .day-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(255,255,255,0.22);
-  padding: 5px 13px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-  margin-top: 12px;
-  backdrop-filter: blur(4px);
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.22); padding: 5px 13px;
+  border-radius: 20px; font-size: 12px; font-weight: 600;
+  margin-top: 12px; backdrop-filter: blur(4px);
 }
 
 .section-title {
-  font-size: 14px; font-weight: 700; color: var(--text-light);
+  font-size: 12px; font-weight: 700; color: var(--text-light);
   padding: 20px 16px 8px;
-  text-transform: uppercase; letter-spacing: 0.5px;
+  text-transform: uppercase; letter-spacing: 0.6px;
 }
 
 /* ---- WINNER CARD ---- */
 .winner-card {
   background: linear-gradient(135deg, #002395 0%, #1a3a8f 100%);
-  border-radius: var(--radius);
-  margin: 0 16px 14px;
-  padding: 20px;
-  color: white;
-  position: relative;
-  overflow: hidden;
+  border-radius: var(--radius); margin: 0 16px 14px;
+  padding: 20px; color: white; position: relative; overflow: hidden;
 }
 .winner-card::after {
-  content: '🏆';
-  position: absolute;
-  right: 16px; top: 16px;
+  content: '🏆'; position: absolute; right: 16px; top: 16px;
   font-size: 28px; opacity: 0.6;
 }
 .winner-label {
   font-size: 10px; font-weight: 700; letter-spacing: 1px;
-  background: rgba(255,255,255,0.2);
-  display: inline-block; padding: 3px 10px; border-radius: 10px;
-  margin-bottom: 10px;
+  background: rgba(255,255,255,0.2); display: inline-block;
+  padding: 3px 10px; border-radius: 10px; margin-bottom: 10px;
 }
 .winner-name { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
 .winner-plan { font-size: 14px; opacity: 0.85; margin-bottom: 12px; }
 .winner-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .winner-tag {
-  background: rgba(255,255,255,0.18);
-  border-radius: 10px; padding: 4px 10px;
-  font-size: 12px; font-weight: 600;
+  background: rgba(255,255,255,0.18); border-radius: 10px;
+  padding: 4px 10px; font-size: 12px; font-weight: 600;
 }
 
 /* ---- ESIM CARD ---- */
 .esim-card {
-  background: var(--card);
-  border-radius: var(--radius);
-  margin: 0 16px 12px;
-  padding: 18px;
-  box-shadow: var(--shadow);
+  background: var(--card); border-radius: var(--radius);
+  margin: 0 16px 12px; padding: 18px; box-shadow: var(--shadow);
 }
 .esim-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 12px; }
 .esim-logo {
@@ -121,19 +99,20 @@ body {
 .logo-blue   { background: #E3EEFF; }
 .logo-orange { background: #FFF0E0; }
 .logo-green  { background: #E3F9EE; }
-.logo-purple { background: #F0E8FF; }
+.logo-red    { background: #FFE8E8; }
 .logo-teal   { background: #E0F7F5; }
 .esim-meta { flex: 1; }
 .esim-name { font-size: 17px; font-weight: 800; margin-bottom: 2px; }
 .esim-tagline { font-size: 12px; color: var(--text-light); font-weight: 500; }
 .esim-badge {
-  font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 8px;
-  white-space: nowrap; align-self: flex-start;
+  font-size: 10px; font-weight: 700; padding: 3px 8px;
+  border-radius: 8px; white-space: nowrap; align-self: flex-start;
 }
-.badge-best { background: #FFF8E0; color: #C77A00; }
+.badge-best      { background: #FFF8E0; color: #C77A00; }
 .badge-unlimited { background: #E8FFF2; color: #1A9445; }
-.badge-budget { background: #FFE8F4; color: #C0005E; }
-.badge-flex { background: #E3EEFF; color: #1A4FC0; }
+.badge-budget    { background: #FFE8F4; color: #C0005E; }
+.badge-value     { background: #E3EEFF; color: #1A4FC0; }
+.badge-warn      { background: #FFF0E0; color: #C05000; }
 
 .esim-plans { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
 .plan-row {
@@ -144,150 +123,133 @@ body {
 .plan-detail { font-size: 11px; color: var(--text-light); margin-top: 2px; }
 .plan-price { font-size: 16px; font-weight: 800; color: var(--primary); text-align: right; }
 .plan-price-sub { font-size: 10px; color: var(--text-light); text-align: right; }
-
 .plan-row.highlighted {
-  background: var(--primary-light);
-  border: 1.5px solid var(--primary);
+  background: var(--primary-light); border: 1.5px solid var(--primary);
 }
 .plan-row.highlighted .plan-info { color: var(--primary); }
 
 .esim-pros { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
 .pro-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; }
-.pro-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
 
 .btn-visit {
-  width: 100%; padding: 13px;
-  background: var(--primary);
-  color: white; border: none; border-radius: 13px;
-  font-size: 14px; font-weight: 700; cursor: pointer;
-  font-family: inherit;
-  transition: opacity 0.2s;
+  width: 100%; padding: 13px; background: var(--primary); color: white;
+  border: none; border-radius: 13px; font-size: 14px; font-weight: 700;
+  cursor: pointer; font-family: inherit; transition: opacity 0.2s;
 }
 .btn-visit:active { opacity: 0.85; }
 
-.divider { height: 1px; background: var(--border); margin: 0 16px 14px; }
-
-/* ---- INFO CARD ---- */
+/* ---- INFO / TIP CARDS ---- */
 .info-card {
-  background: var(--card);
-  border-radius: var(--radius);
-  margin: 0 16px 12px;
-  padding: 18px;
-  box-shadow: var(--shadow);
+  background: var(--card); border-radius: var(--radius);
+  margin: 0 16px 12px; padding: 18px; box-shadow: var(--shadow);
 }
 .info-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
 .info-row {
   display: flex; align-items: flex-start; gap: 10px;
-  padding: 9px 0; border-bottom: 1px solid var(--bg);
-  font-size: 13px;
+  padding: 9px 0; border-bottom: 1px solid var(--bg); font-size: 13px;
 }
 .info-row:last-child { border-bottom: none; padding-bottom: 0; }
 .info-icon { font-size: 16px; flex-shrink: 0; width: 22px; }
-.info-text { flex: 1; color: var(--text); }
+.info-text { flex: 1; }
 .info-text strong { font-weight: 700; }
 .info-text small { color: var(--text-light); display: block; margin-top: 1px; }
 
-/* ---- TIP CARD ---- */
 .tip-card {
-  background: #FFFBEE;
-  border: 1.5px solid var(--warning);
-  border-radius: var(--radius);
-  margin: 0 16px 12px;
-  padding: 16px;
+  background: #FFFBEE; border: 1.5px solid var(--warning);
+  border-radius: var(--radius); margin: 0 16px 12px; padding: 16px;
 }
 .tip-title { font-size: 13px; font-weight: 700; color: #8A5700; margin-bottom: 8px; }
 .tip-item { font-size: 13px; color: #5C3A00; margin-bottom: 5px; display: flex; gap: 8px; }
 .tip-item:last-child { margin-bottom: 0; }
 
+.warn-card {
+  background: #FFF5F5; border: 1.5px solid var(--danger);
+  border-radius: var(--radius); margin: 0 16px 12px; padding: 16px;
+}
+.warn-title { font-size: 13px; font-weight: 700; color: #A00; margin-bottom: 8px; }
+.warn-item { font-size: 13px; color: #600; margin-bottom: 5px; display: flex; gap: 8px; }
+.warn-item:last-child { margin-bottom: 0; }
+
 /* ---- COMPARE TABLE ---- */
 .compare-wrap { overflow-x: auto; margin: 0 16px 14px; border-radius: 14px; box-shadow: var(--shadow); }
-table { width: 100%; border-collapse: collapse; background: white; border-radius: 14px; overflow: hidden; font-size: 12px; }
+table { width: 100%; border-collapse: collapse; background: white; font-size: 12px; }
 th { background: var(--primary); color: white; padding: 10px 8px; font-weight: 700; text-align: center; }
-th:first-child { text-align: left; }
+th:first-child { text-align: left; border-radius: 14px 0 0 0; }
+th:last-child { border-radius: 0 14px 0 0; }
 td { padding: 10px 8px; border-bottom: 1px solid var(--bg); text-align: center; }
 td:first-child { text-align: left; font-weight: 600; }
 tr:last-child td { border-bottom: none; }
 tr:nth-child(even) td { background: #FAFAFA; }
-.check { color: var(--success); font-size: 14px; }
-.cross { color: var(--danger); font-size: 14px; }
-.star { color: #FFA500; }
+.check { color: var(--success); }
+.cross { color: var(--danger); }
+.highlight-row td { background: #EFF3FF !important; font-weight: 700; }
 </style>
 </head>
 <body>
 
-<!-- Header -->
 <div class="header">
   <div class="header-label">旅遊上網卡指南</div>
   <div class="header-title">南法 eSIM 推薦</div>
   <div class="header-sub">Provence · Côte d'Azur · Languedoc</div>
-  <div class="day-badge">📅 15 天行程 · 法國漫遊</div>
+  <div class="day-badge">📅 15 天 · 只去法國本土</div>
 </div>
 
 <!-- Winner -->
 <div class="section-title">編輯推薦</div>
 <div class="winner-card">
-  <div class="winner-label">15天最推薦</div>
-  <div class="winner-name">Airalo — 歐洲方案</div>
-  <div class="winner-plan">Europe 10GB · 30天有效 · 約 NT$480</div>
+  <div class="winner-label">CP值最高</div>
+  <div class="winner-name">DJB 歐密卡</div>
+  <div class="winner-plan">15天 20GB · 含100分鐘通話 · NT$770</div>
   <div class="winner-tags">
-    <span class="winner-tag">覆蓋41國</span>
-    <span class="winner-tag">Orange法國網路</span>
-    <span class="winner-tag">即買即用</span>
-    <span class="winner-tag">App管理方便</span>
+    <span class="winner-tag">法國原生資源</span>
+    <span class="winner-tag">20GB夠用</span>
+    <span class="winner-tag">附通話功能</span>
+    <span class="winner-tag">iOS推薦</span>
   </div>
 </div>
 
-<!-- Airalo -->
-<div class="section-title">eSIM 比較</div>
+<!-- DJB -->
+<div class="section-title">各方案比較</div>
 <div class="esim-card">
   <div class="esim-header">
-    <div class="esim-logo logo-blue">🌍</div>
+    <div class="esim-logo logo-red">🇫🇷</div>
     <div class="esim-meta">
-      <div class="esim-name">Airalo</div>
-      <div class="esim-tagline">全球最大 eSIM 平台 · App 操作最方便</div>
+      <div class="esim-name">DJB 歐密卡</div>
+      <div class="esim-tagline">台灣品牌 · 法國原生資源 · 含通話</div>
     </div>
-    <span class="esim-badge badge-best">推薦首選</span>
+    <span class="esim-badge badge-value">CP值推薦</span>
   </div>
   <div class="esim-plans">
     <div class="plan-row highlighted">
       <div>
-        <div class="plan-info">歐洲 10GB（推薦）</div>
-        <div class="plan-detail">30天有效 · 41國通用 · 漫遊到義大利/西班牙也能用</div>
+        <div class="plan-info">15天 20GB（推薦）</div>
+        <div class="plan-detail">含100分鐘通話 · 200則簡訊 · eSIM</div>
       </div>
       <div>
-        <div class="plan-price">~US$15</div>
-        <div class="plan-price-sub">約 NT$480</div>
-      </div>
-    </div>
-    <div class="plan-row">
-      <div>
-        <div class="plan-info">法國 5GB</div>
-        <div class="plan-detail">30天有效 · 僅限法國</div>
-      </div>
-      <div>
-        <div class="plan-price">~US$9</div>
-        <div class="plan-price-sub">約 NT$285</div>
+        <div class="plan-price">NT$770</div>
+        <div class="plan-price-sub">最划算</div>
       </div>
     </div>
     <div class="plan-row">
       <div>
-        <div class="plan-info">歐洲 20GB</div>
-        <div class="plan-detail">30天有效 · 重度使用者</div>
+        <div class="plan-info">30天 30GB</div>
+        <div class="plan-detail">含300分鐘通話 · 更長假期用</div>
       </div>
       <div>
-        <div class="plan-price">~US$27</div>
-        <div class="plan-price-sub">約 NT$860</div>
+        <div class="plan-price">NT$1,370</div>
+        <div class="plan-price-sub">15天用不到</div>
       </div>
     </div>
   </div>
   <div class="esim-pros">
-    <div class="pro-item"><span class="pro-icon">✅</span><span>App 管理流量超直覺，隨時看剩餘數據</span></div>
-    <div class="pro-item"><span class="pro-icon">✅</span><span>支援 Orange France 網路，南法訊號佳</span></div>
-    <div class="pro-item"><span class="pro-icon">✅</span><span>歐洲包跨國也能用，玩摩納哥/義大利不怕</span></div>
-    <div class="pro-item"><span class="pro-icon">✅</span><span>可搭配優惠碼折扣（初次購買常有 $3 off）</span></div>
-    <div class="pro-item"><span class="pro-icon">⚠️</span><span>非無限流量，重度使用需選 20GB 版</span></div>
+    <div class="pro-item"><span>✅</span><span>法國原生資源，巴黎測速實測 607Mbps（5G）</span></div>
+    <div class="pro-item"><span>✅</span><span>20GB 對 15 天南法旅行非常夠用</span></div>
+    <div class="pro-item"><span>✅</span><span>含通話功能，訂餐廳、聯絡民宿不用另外想辦法</span></div>
+    <div class="pro-item"><span>✅</span><span>台灣品牌，LINE 客服中文溝通方便</span></div>
+    <div class="pro-item"><span>⚠️</span><span>Android 用戶有相容性問題回報（APN 需手動設定），iPhone 用戶則無此問題</span></div>
+    <div class="pro-item"><span>⚠️</span><span>PTT 有少數連線失敗案例，整體評價偏正面但不100%穩定</span></div>
   </div>
-  <button class="btn-visit" onclick="void(0)">前往 Airalo 購買</button>
+  <button class="btn-visit" onclick="void(0)">前往 DJB 購買</button>
 </div>
 
 <!-- Holafly -->
@@ -295,8 +257,8 @@ tr:nth-child(even) td { background: #FAFAFA; }
   <div class="esim-header">
     <div class="esim-logo logo-orange">♾️</div>
     <div class="esim-meta">
-      <div class="esim-name">Holafly</div>
-      <div class="esim-tagline">無限流量首選 · 拍照打卡不怕用完</div>
+      <div class="esim-name">Holafly 法國</div>
+      <div class="esim-tagline">無限流量 · 不用管用量</div>
     </div>
     <span class="esim-badge badge-unlimited">無限流量</span>
   </div>
@@ -304,232 +266,155 @@ tr:nth-child(even) td { background: #FAFAFA; }
     <div class="plan-row highlighted">
       <div>
         <div class="plan-info">法國 15天 無限（推薦）</div>
-        <div class="plan-detail">不限流量 · 速度可能高峰期降速</div>
+        <div class="plan-detail">不限流量 · 僅限法國</div>
       </div>
       <div>
-        <div class="plan-price">~US$27</div>
-        <div class="plan-price-sub">約 NT$860</div>
-      </div>
-    </div>
-    <div class="plan-row">
-      <div>
-        <div class="plan-info">歐洲 15天 無限</div>
-        <div class="plan-detail">多國無限 · 含法國</div>
-      </div>
-      <div>
-        <div class="plan-price">~US$39</div>
-        <div class="plan-price-sub">約 NT$1,240</div>
+        <div class="plan-price">~NT$860</div>
+        <div class="plan-price-sub">約 US$27</div>
       </div>
     </div>
   </div>
   <div class="esim-pros">
-    <div class="pro-item"><span class="pro-icon">✅</span><span>無限流量，適合愛拍影片/上傳雲端的人</span></div>
-    <div class="pro-item"><span class="pro-icon">✅</span><span>訂好天數就不用管流量，旅行更省心</span></div>
-    <div class="pro-item"><span class="pro-icon">✅</span><span>24小時中文客服</span></div>
-    <div class="pro-item"><span class="pro-icon">⚠️</span><span>高峰時段（觀光景點）可能降速至 1-3Mbps</span></div>
-    <div class="pro-item"><span class="pro-icon">⚠️</span><span>價格比 Airalo 高，若只是一般使用有點貴</span></div>
+    <div class="pro-item"><span>✅</span><span>無限流量，愛拍影片、直播、不想算流量的人首選</span></div>
+    <div class="pro-item"><span>✅</span><span>24小時中文客服</span></div>
+    <div class="pro-item"><span>⚠️</span><span>高峰時段（熱門景點）可能降速至 1–3Mbps</span></div>
+    <div class="pro-item"><span>⚠️</span><span>比 DJB 貴約 NT$90，但也更省心</span></div>
+    <div class="pro-item"><span>❌</span><span>不含通話功能</span></div>
   </div>
   <button class="btn-visit" onclick="void(0)">前往 Holafly 購買</button>
 </div>
 
-<!-- Nomad -->
+<!-- Airalo -->
 <div class="esim-card">
   <div class="esim-header">
-    <div class="esim-logo logo-green">🧭</div>
+    <div class="esim-logo logo-blue">🌍</div>
     <div class="esim-meta">
-      <div class="esim-name">Nomad</div>
-      <div class="esim-tagline">台灣人常用 · 中文介面 · CP值高</div>
+      <div class="esim-name">Airalo 法國</div>
+      <div class="esim-tagline">全球最大 eSIM 平台</div>
     </div>
-    <span class="esim-badge badge-budget">CP值推薦</span>
+    <span class="esim-badge badge-budget">輕量省錢</span>
   </div>
   <div class="esim-plans">
     <div class="plan-row highlighted">
       <div>
-        <div class="plan-info">歐洲 10GB · 30天</div>
-        <div class="plan-detail">覆蓋 35+ 國 · 含法國</div>
+        <div class="plan-info">法國 5GB · 30天</div>
+        <div class="plan-detail">僅限法國 · 輕度使用</div>
       </div>
       <div>
-        <div class="plan-price">~US$13</div>
-        <div class="plan-price-sub">約 NT$415</div>
+        <div class="plan-price">~NT$285</div>
+        <div class="plan-price-sub">約 US$9</div>
       </div>
     </div>
     <div class="plan-row">
       <div>
-        <div class="plan-info">法國 3GB · 30天</div>
-        <div class="plan-detail">輕度使用</div>
+        <div class="plan-info">法國 10GB · 30天</div>
+        <div class="plan-detail">一般使用推薦</div>
       </div>
       <div>
-        <div class="plan-price">~US$7</div>
-        <div class="plan-price-sub">約 NT$220</div>
+        <div class="plan-price">~NT$440</div>
+        <div class="plan-price-sub">約 US$14</div>
       </div>
     </div>
   </div>
   <div class="esim-pros">
-    <div class="pro-item"><span class="pro-icon">✅</span><span>介面有中文，台灣旅客友善</span></div>
-    <div class="pro-item"><span class="pro-icon">✅</span><span>價格實惠，流量夠用不浪費</span></div>
-    <div class="pro-item"><span class="pro-icon">⚠️</span><span>App 功能比 Airalo 陽春一些</span></div>
+    <div class="pro-item"><span>✅</span><span>最便宜選項，預算優先首選</span></div>
+    <div class="pro-item"><span>✅</span><span>App 管理流量直覺，隨時看剩餘</span></div>
+    <div class="pro-item"><span>⚠️</span><span>5GB 對 15 天可能偏緊，建議選 10GB</span></div>
+    <div class="pro-item"><span>❌</span><span>不含通話功能</span></div>
   </div>
-  <button class="btn-visit" onclick="void(0)">前往 Nomad 購買</button>
+  <button class="btn-visit" onclick="void(0)">前往 Airalo 購買</button>
 </div>
 
-<!-- Maya Mobile -->
+<!-- DJB 鑽卡 note -->
 <div class="esim-card">
   <div class="esim-header">
-    <div class="esim-logo logo-purple">🌸</div>
+    <div class="esim-logo logo-teal">💎</div>
     <div class="esim-meta">
-      <div class="esim-name">Maya Mobile</div>
-      <div class="esim-tagline">彈性方案 · 可續加流量</div>
+      <div class="esim-name">DJB 歐鑽卡</div>
+      <div class="esim-tagline">無限流量不降速 · 5G</div>
     </div>
-    <span class="esim-badge badge-flex">彈性方案</span>
+    <span class="esim-badge badge-warn">較貴</span>
   </div>
   <div class="esim-plans">
-    <div class="plan-row highlighted">
+    <div class="plan-row">
       <div>
-        <div class="plan-info">法國 10GB · 30天</div>
-        <div class="plan-detail">可追加流量 · 同號碼續充</div>
+        <div class="plan-info">15天 無限流量</div>
+        <div class="plan-detail">NT$200 起 + NT$190/天</div>
       </div>
       <div>
-        <div class="plan-price">~US$18</div>
-        <div class="plan-price-sub">約 NT$575</div>
+        <div class="plan-price">NT$2,860</div>
+        <div class="plan-price-sub">15天估算</div>
       </div>
     </div>
   </div>
   <div class="esim-pros">
-    <div class="pro-item"><span class="pro-icon">✅</span><span>流量快用完可直接在線追加，不用換卡</span></div>
-    <div class="pro-item"><span class="pro-icon">✅</span><span>支援 SFR / Orange 網路切換</span></div>
-    <div class="pro-item"><span class="pro-icon">⚠️</span><span>知名度較小，客服回應略慢</span></div>
+    <div class="pro-item"><span>✅</span><span>真無限不降速，5G 高速</span></div>
+    <div class="pro-item"><span>❌</span><span>15天費用約 NT$2,860，是歐密卡的近 4 倍</span></div>
+    <div class="pro-item"><span>❌</span><span>南法 15 天根本用不到無限流量，不推薦</span></div>
   </div>
-  <button class="btn-visit" onclick="void(0)">前往 Maya Mobile</button>
 </div>
 
 <!-- Compare Table -->
-<div class="section-title">快速比較（15天 / 10GB左右）</div>
+<div class="section-title">快速比較（純南法 15天）</div>
 <div class="compare-wrap">
   <table>
     <tr>
       <th>方案</th>
       <th>價格</th>
       <th>流量</th>
-      <th>跨國</th>
-      <th>中文</th>
+      <th>通話</th>
+      <th>中文客服</th>
     </tr>
-    <tr>
-      <td>Airalo 歐洲</td>
-      <td>~NT$480</td>
-      <td>10GB</td>
+    <tr class="highlight-row">
+      <td>DJB 歐密卡</td>
+      <td>NT$770</td>
+      <td>20GB</td>
       <td><span class="check">✓</span></td>
       <td><span class="check">✓</span></td>
     </tr>
     <tr>
-      <td>Holafly 法國</td>
+      <td>Holafly</td>
       <td>~NT$860</td>
       <td>無限</td>
       <td><span class="cross">✗</span></td>
       <td><span class="check">✓</span></td>
     </tr>
     <tr>
-      <td>Nomad 歐洲</td>
-      <td>~NT$415</td>
+      <td>Airalo 10GB</td>
+      <td>~NT$440</td>
       <td>10GB</td>
-      <td><span class="check">✓</span></td>
+      <td><span class="cross">✗</span></td>
       <td><span class="check">✓</span></td>
     </tr>
     <tr>
-      <td>Maya Mobile</td>
-      <td>~NT$575</td>
-      <td>10GB</td>
+      <td>DJB 歐鑽卡</td>
+      <td>~NT$2,860</td>
+      <td>無限</td>
       <td><span class="cross">✗</span></td>
-      <td><span class="cross">✗</span></td>
+      <td><span class="check">✓</span></td>
     </tr>
   </table>
 </div>
 
-<!-- Info -->
-<div class="section-title">南法上網小知識</div>
-<div class="info-card">
-  <h3>📡 當地網路環境</h3>
-  <div class="info-row">
-    <span class="info-icon">🗼</span>
-    <div class="info-text">
-      <strong>主要電信商</strong>
-      <small>Orange（最佳覆蓋）、SFR、Bouygues，大城市 5G 有，鄉村 4G 為主</small>
-    </div>
-  </div>
-  <div class="info-row">
-    <span class="info-icon">🏖️</span>
-    <div class="info-text">
-      <strong>南法訊號情況</strong>
-      <small>馬賽、尼斯、蒙彼利埃訊號佳；普羅旺斯農村地區偶有弱訊或 3G 降速</small>
-    </div>
-  </div>
-  <div class="info-row">
-    <span class="info-icon">🚄</span>
-    <div class="info-text">
-      <strong>TGV 高鐵上</strong>
-      <small>隧道多，連線斷斷續續為正常現象，建議提前下載離線地圖</small>
-    </div>
-  </div>
-  <div class="info-row">
-    <span class="info-icon">📱</span>
-    <div class="info-text">
-      <strong>eSIM 支援確認</strong>
-      <small>iPhone XS 以上、大多數 Android 旗艦均支援。出發前到手機設定確認 eSIM 功能已開啟</small>
-    </div>
-  </div>
-</div>
-
-<div class="info-card">
-  <h3>📊 15天流量估算</h3>
-  <div class="info-row">
-    <span class="info-icon">🗺️</span>
-    <div class="info-text">
-      <strong>Google Maps 導航</strong>
-      <small>每天2小時 ≈ 150MB/天 → 15天約 2.2GB</small>
-    </div>
-  </div>
-  <div class="info-row">
-    <span class="info-icon">📸</span>
-    <div class="info-text">
-      <strong>社群上傳 / IG / 打卡</strong>
-      <small>每天 30 分鐘 ≈ 200MB/天 → 15天約 3GB</small>
-    </div>
-  </div>
-  <div class="info-row">
-    <span class="info-icon">💬</span>
-    <div class="info-text">
-      <strong>LINE / WhatsApp 聊天</strong>
-      <small>每天通話+訊息 ≈ 50MB/天 → 15天約 0.75GB</small>
-    </div>
-  </div>
-  <div class="info-row">
-    <span class="info-icon">🔍</span>
-    <div class="info-text">
-      <strong>一般查資料 / 訂位</strong>
-      <small>每天 ≈ 100MB → 15天約 1.5GB</small>
-    </div>
-  </div>
-  <div class="info-row">
-    <span class="info-icon">📱</span>
-    <div class="info-text">
-      <strong>總估算</strong>
-      <small><strong>一般用途約 7-8GB；重度（追劇/影片）約 15GB+</strong><br>建議選 10GB 歐洲包，飯店有 Wi-Fi 的話很夠用</small>
-    </div>
-  </div>
+<!-- Android Warning -->
+<div class="warn-card">
+  <div class="warn-title">⚠️ Android 用戶注意</div>
+  <div class="warn-item"><span>•</span><span>DJB PTT/Dcard 上有回報 Android 手機連線失敗，需手動設定 APN</span></div>
+  <div class="warn-item"><span>•</span><span>iPhone 用戶普遍無此問題，iOS 推薦 DJB</span></div>
+  <div class="warn-item"><span>•</span><span>Android 用戶建議改選 Airalo 或 Holafly，相容性更穩定</span></div>
 </div>
 
 <!-- Tips -->
 <div class="tip-card">
-  <div class="tip-title">💡 購買前注意事項</div>
-  <div class="tip-item"><span>1.</span><span>確認手機支援 eSIM（設定 → 行動服務 → 加入行動方案）</span></div>
-  <div class="tip-item"><span>2.</span><span>出發前在台灣先安裝好 eSIM，到當地再啟用即可</span></div>
-  <div class="tip-item"><span>3.</span><span>飯店通常有 Wi-Fi，可搭配使用節省行動流量</span></div>
-  <div class="tip-item"><span>4.</span><span>建議提前下載 Google Maps 離線地圖（普羅旺斯、尼斯地區）</span></div>
-  <div class="tip-item"><span>5.</span><span>Airalo/Nomad 的歐洲包可順便玩摩納哥、義大利邊境</span></div>
-  <div class="tip-item"><span>6.</span><span>購買完記得截圖 QR Code 備份，以防手機遺失</span></div>
+  <div class="tip-title">💡 購買前注意</div>
+  <div class="tip-item"><span>1.</span><span>到目的地後再啟用 eSIM，提前啟用會白白消耗天數</span></div>
+  <div class="tip-item"><span>2.</span><span>出發前先安裝好 eSIM（掃 QR Code），到當地開啟即可</span></div>
+  <div class="tip-item"><span>3.</span><span>提前下載 Google Maps 南法離線地圖（省流量又防沒訊號）</span></div>
+  <div class="tip-item"><span>4.</span><span>飯店 / 民宿通常有 Wi-Fi，行動流量主要在外出時用</span></div>
 </div>
 
 <div style="text-align:center;padding:20px 16px 8px;font-size:12px;color:var(--text-light);">
-  價格僅供參考，實際以各平台當下售價為準<br>
+  價格僅供參考，以各平台實際售價為準<br>
   <span style="font-size:18px;margin-top:6px;display:block;">🌻 南法旅途愉快！</span>
 </div>
 
