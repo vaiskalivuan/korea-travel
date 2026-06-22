@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>嘉義選物 & 復古店</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root {
+  --primary: #2D9B6F;
+  --primary-light: #E3F9EE;
+  --bg: #F5F5F7;
+  --card: #FFFFFF;
+  --text: #1C1C1E;
+  --text-light: #8E8E93;
+  --border: #E5E5EA;
+  --success: #34C759;
+  --warning: #FF9500;
+  --shadow: 0 4px 20px rgba(0,0,0,0.06);
+  --radius: 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans TC', 'Helvetica Neue', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(145deg, #2D9B6F 0%, #4ECDC4 100%);
+  color: white;
+  padding: 52px 22px 28px;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+  pointer-events: none;
+}
+.header::after {
+  content: '🛍️';
+  position: absolute;
+  right: -10px;
+  top: 10px;
+  font-size: 90px;
+  opacity: 0.14;
+  transform: rotate(-10deg);
+  pointer-events: none;
+}
+.header-city { font-size: 13px; opacity: 0.85; font-weight: 600; letter-spacing: 0.2px; margin-bottom: 8px; }
+.header-title { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.2; }
+.header-sub { font-size: 14px; opacity: 0.8; margin-top: 6px; }
+
+/* NOTICE BANNER */
+.notice-banner {
+  background: #FFF8E0;
+  border-left: 4px solid var(--warning);
+  border-radius: 13px;
+  padding: 12px 14px;
+  margin: 16px 16px 0;
+  font-size: 13px;
+  color: #7A5200;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* SECTION */
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-light);
+  padding: 20px 16px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* SHOP CARD */
+.shop-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin: 0 16px 12px;
+  box-shadow: var(--shadow);
+}
+.shop-header { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 10px; }
+.shop-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; flex-shrink: 0;
+}
+.icon-green  { background: #E3F9EE; }
+.icon-orange { background: #FFF0E0; }
+.icon-blue   { background: #E3EEFF; }
+.icon-purple { background: #F0E8FF; }
+.shop-meta { flex: 1; }
+.shop-name { font-size: 17px; font-weight: 800; margin-bottom: 2px; }
+.shop-name-en { font-size: 12px; color: var(--text-light); font-weight: 500; }
+.shop-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag {
+  font-size: 11px; padding: 4px 9px;
+  border-radius: 10px; font-weight: 600;
+}
+.tag-vintage { background: #FFF0E0; color: #E87000; }
+.tag-select  { background: #E3EEFF; color: #2D6FE0; }
+.tag-japan   { background: #FFE8F4; color: #E84393; }
+.tag-secondhand { background: #F0E8FF; color: #7B3FD8; }
+.tag-souvenir { background: #E3F9EE; color: #1A9445; }
+
+.shop-divider { height: 1px; background: var(--border); margin: 12px 0; }
+
+.shop-info-row {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 13px; line-height: 1.5; margin-bottom: 6px;
+}
+.shop-info-row:last-child { margin-bottom: 0; }
+.info-icon { font-size: 14px; flex-shrink: 0; margin-top: 0px; }
+.info-text { color: var(--text); }
+.info-text .highlight { font-weight: 700; color: var(--primary); }
+.info-text .warn { font-weight: 700; color: var(--warning); }
+.info-text .closed { color: #FF3B30; font-weight: 600; }
+
+.status-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 700;
+  padding: 3px 9px; border-radius: 10px;
+}
+.status-open { background: #E3F9EE; color: #1A9445; }
+.status-closed { background: #FFE8E8; color: #FF3B30; }
+
+/* TIPS CARD */
+.tips-card {
+  background: var(--primary);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin: 0 16px 12px;
+  color: white;
+}
+.tips-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 10px; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.4px; }
+.tips-list { list-style: none; }
+.tips-list li {
+  font-size: 13px; line-height: 1.6;
+  padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.15);
+  display: flex; gap: 8px;
+}
+.tips-list li:last-child { border-bottom: none; }
+
+/* ROUTE CARD */
+.route-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin: 0 16px 12px;
+  box-shadow: var(--shadow);
+}
+.route-card h3 { font-size: 13px; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 14px; }
+.route-step {
+  display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start;
+}
+.route-step:last-child { margin-bottom: 0; }
+.step-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--primary-light); color: var(--primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+}
+.step-info .step-time { font-size: 11px; color: var(--text-light); font-weight: 600; margin-bottom: 2px; }
+.step-info .step-name { font-size: 14px; font-weight: 700; }
+.step-info .step-sub { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+.step-connector {
+  width: 2px; height: 16px; background: var(--border);
+  margin: 0 13px -6px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-city">嘉義市區 · 2026</div>
+  <div class="header-title">選物店 &amp; 復古店</div>
+  <div class="header-sub">精選逛街口袋名單</div>
+</div>
+
+<!-- 注意事項 -->
+<div class="notice-banner">
+  ⏰ 嘉義的選物店大多<strong>下午才開門</strong>（多數 13:00 起），11 點左右到建議先吃早午餐，下午再出發。
+</div>
+
+<!-- 現在還沒開（11點） -->
+<div class="section-title">主要選物 · 復古店</div>
+
+<!-- 枝椏 -->
+<div class="shop-card">
+  <div class="shop-header">
+    <div class="shop-icon icon-green">🌿</div>
+    <div class="shop-meta">
+      <div class="shop-name">枝椏</div>
+      <div class="shop-name-en">zhī yā</div>
+      <div class="shop-tags">
+        <span class="tag tag-select">選物</span>
+        <span class="tag tag-japan">日系</span>
+        <span class="tag tag-vintage">復古</span>
+      </div>
+    </div>
+  </div>
+  <div class="shop-divider"></div>
+  <div class="shop-info-row">
+    <span class="info-icon">🕐</span>
+    <span class="info-text">
+      <span class="highlight">13:00 – 20:00</span>（週日到 18:00）
+      · <span class="closed">週一、週二 公休</span>
+      · <span class="status-badge status-open">今天有開</span>
+    </span>
+  </div>
+  <div class="shop-info-row">
+    <span class="info-icon">📍</span>
+    <span class="info-text">嘉義市東區 延平街 215 號</span>
+  </div>
+  <div class="shop-info-row">
+    <span class="info-icon">✨</span>
+    <span class="info-text">50 年木造老宅改建，蒐羅日本、泰國、北歐等各地生活雜貨、手工藝品、二手老物件，也有台灣設計品牌與在地職人手作。</span>
+  </div>
+</div>
+
+<!-- 小獵犬商號 -->
+<div class="shop-card">
+  <div class="shop-header">
+    <div class="shop-icon icon-orange">🐶</div>
+    <div class="shop-meta">
+      <div class="shop-name">小獵犬商號</div>
+      <div class="shop-name-en">Hunter Goods & co.</div>
+      <div class="shop-tags">
+        <span class="tag tag-secondhand">二手</span>
+        <span class="tag tag-vintage">復古</span>
+        <span class="tag tag-select">選物</span>
+      </div>
+    </div>
+  </div>
+  <div class="shop-divider"></div>
+  <div class="shop-info-row">
+    <span class="info-icon">🕐</span>
+    <span class="info-text">
+      <span class="highlight">13:00 – 20:00</span>（週四至週一）
+      · <span class="closed">週二、週三 公休</span>
+      · <span class="status-badge status-open">今天有開</span>
+    </span>
+  </div>
+  <div class="shop-info-row">
+    <span class="info-icon">📍</span>
+    <span class="info-text">嘉義市西區 北榮街 191 號</span>
+  </div>
+  <div class="shop-info-row">
+    <span class="info-icon">✨</span>
+    <span class="info-text">老宅兩層樓空間，販售二手服飾、家居擺飾、古董器物，風格沈穩有質感，挖寶勝地。</span>
+  </div>
+</div>
+
+<!-- JxAcces -->
+<div class="shop-card">
+  <div class="shop-header">
+    <div class="shop-icon icon-blue">🗾</div>
+    <div class="shop-meta">
+      <div class="shop-name">JxAcces</div>
+      <div class="shop-name-en">日系選物老字號</div>
+      <div class="shop-tags">
+        <span class="tag tag-japan">日系</span>
+        <span class="tag tag-select">雜貨</span>
+      </div>
+    </div>
+  </div>
+  <div class="shop-divider"></div>
+  <div class="shop-info-row">
+    <span class="info-icon">🕐</span>
+    <span class="info-text">
+      <span class="highlight">14:30 – 21:00</span>
+      · <span class="closed">週一 公休</span>
+      · <span class="status-badge status-open">今天有開</span>
+    </span>
+  </div>
+  <div class="shop-info-row">
+    <span class="info-icon">📍</span>
+    <span class="info-text">嘉義市中山路 130 號</span>
+  </div>
+  <div class="shop-info-row">
+    <span class="info-icon">✨</span>
+    <span class="info-text">在嘉義深耕 10 年以上的日系雜貨選物店，5 坪小空間藏著滿滿日系精選。</span>
+  </div>
+</div>
+
+<!-- 現在可去 -->
+<div class="section-title">現在可去（11:00 起）</div>
+
+<!-- 奮起福米餅 -->
+<div class="shop-card">
+  <div class="shop-header">
+    <div class="shop-icon icon-purple">🍘</div>
+    <div class="shop-meta">
+      <div class="shop-name">奮起福米餅</div>
+      <div class="shop-name-en">在地伴手禮品牌</div>
+      <div class="shop-tags">
+        <span class="tag tag-souvenir">伴手禮</span>
+        <span class="tag tag-select">在地</span>
+      </div>
+    </div>
+  </div>
+  <div class="shop-divider"></div>
+  <div class="shop-info-row">
+    <span class="info-icon">🕐</span>
+    <span class="info-text">
+      <span class="highlight">11:00 – 18:00</span>
+      · <span class="closed">週二、週三 公休</span>
+      · <span class="status-badge status-open">現在開著</span>
+    </span>
+  </div>
+  <div class="shop-info-row">
+    <span class="info-icon">📍</span>
+    <span class="info-text">嘉義市西區 四維路 153 號</span>
+  </div>
+  <div class="shop-info-row">
+    <span class="info-icon">✨</span>
+    <span class="info-text">返鄉青年品牌，用台灣米研發設計米餅，適合買伴手禮。</span>
+  </div>
+</div>
+
+<!-- 今日建議路線 -->
+<div class="section-title">今日建議路線</div>
+
+<div class="route-card">
+  <h3>週五 最佳順序</h3>
+
+  <div class="route-step">
+    <div class="step-dot">1</div>
+    <div class="step-info">
+      <div class="step-time">現在 11:00</div>
+      <div class="step-name">奮起福米餅 / 東市場周邊</div>
+      <div class="step-sub">先逛東市場懷舊氣氛，買米餅伴手禮</div>
+    </div>
+  </div>
+  <div class="step-connector"></div>
+
+  <div class="route-step">
+    <div class="step-dot">2</div>
+    <div class="step-info">
+      <div class="step-time">12:00 – 13:00</div>
+      <div class="step-name">吃早午餐或咖啡廳</div>
+      <div class="step-sub">嘉義老宅咖啡廳很多，等店家開門</div>
+    </div>
+  </div>
+  <div class="step-connector"></div>
+
+  <div class="route-step">
+    <div class="step-dot">3</div>
+    <div class="step-info">
+      <div class="step-time">13:00 起</div>
+      <div class="step-name">枝椏 zhī yā</div>
+      <div class="step-sub">延平街，老宅日系雜貨選物</div>
+    </div>
+  </div>
+  <div class="step-connector"></div>
+
+  <div class="route-step">
+    <div class="step-dot">4</div>
+    <div class="step-info">
+      <div class="step-time">14:30 起</div>
+      <div class="step-name">小獵犬商號 + JxAcces</div>
+      <div class="step-sub">二手復古老物 + 日系雜貨，連逛兩間</div>
+    </div>
+  </div>
+</div>
+
+<!-- 小提醒 -->
+<div class="tips-card">
+  <h3>逛街小提醒</h3>
+  <ul class="tips-list">
+    <li><span>📸</span><span>各店老宅空間很上鏡，IG 打卡必備</span></li>
+    <li><span>💳</span><span>部分小店只收現金，記得帶零錢</span></li>
+    <li><span>🚲</span><span>嘉義市區小，可以騎 YouBike 店間移動</span></li>
+    <li><span>📅</span><span>週二三不少店公休，今天週五都有開</span></li>
+  </ul>
+</div>
+
+</body>
+</html>
